@@ -16,10 +16,11 @@
   --color-primary:      #0077b6;   /* harbor blue */
   --color-primary-dark: #005f8a;
   --color-secondary:    #f4a261;   /* warm sand */
+  --color-secondary-text: #9c683e; /* darker sand for small text on white */
   --color-dark:         #023047;   /* deep navy */
   --color-cream:        #f8f6f2;   /* warm white */
   --color-text:         #264653;
-  --color-text-light:   #6d8a96;
+  --color-text-light:   #5a737c;
   --color-border:       #d4e4eb;
   --color-white:        #ffffff;
 
@@ -230,6 +231,7 @@ a { color: inherit; }
 .gg-item:hover .img-slot { transform: scale(1.06); }
 .gg-cap { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: var(--space-8) var(--space-5) var(--space-4); color: var(--color-white); font-size: var(--text-sm); font-weight: 600; letter-spacing: .3px; background: linear-gradient(180deg, transparent, rgba(2,48,71,.82)); opacity: 0; transform: translateY(8px); transition: opacity .3s ease, transform .3s ease; }
 .gg-item:hover .gg-cap { opacity: 1; transform: translateY(0); }
+@media (hover: none) { .gg-cap { opacity: 1; transform: none; } }
 
 /* ===== SERVICE CARDS (rooms / spaces) ===== */
 .service-cards { background: var(--color-white); }
@@ -352,7 +354,7 @@ a { color: inherit; }
 .mg-card.hide { display: none; }
 .mg-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--color-secondary); }
 .mg-card h3 { font-family: var(--font-heading); font-weight: 400; font-size: var(--text-xl); color: var(--color-dark); margin: 0; line-height: var(--leading-snug); }
-.mg-card .mg-cat-tag { font-size: 10px; text-transform: uppercase; letter-spacing: .5px; font-weight: 700; color: var(--color-secondary); display: block; margin-top: 4px; }
+.mg-card .mg-cat-tag { font-size: 10px; text-transform: uppercase; letter-spacing: .5px; font-weight: 700; color: var(--color-secondary-text); display: block; margin-top: 4px; }
 .mg-card .mg-price { font-family: var(--font-heading); font-size: var(--text-xl); color: var(--color-primary-dark); white-space: nowrap; }
 
 /* ===== PROCESS STEPS ===== */
@@ -433,6 +435,11 @@ a { color: inherit; }
 .to-info .role { font-size: var(--text-sm); text-transform: uppercase; letter-spacing: .5px; font-weight: 700; color: var(--color-secondary); margin-top: 4px; }
 .to-info .bio { font-size: var(--text-base); line-height: var(--leading-snug); color: rgba(255,255,255,.9); margin: 0; max-height: 0; opacity: 0; overflow: hidden; transition: max-height .35s ease, opacity .35s ease, margin .35s ease; }
 .to-card:hover .to-info .bio { max-height: 120px; opacity: 1; margin-top: var(--space-3); }
+/* Touch tablets cannot hover, so the bio stays open. Phones use the smaller card below. */
+@media (hover: none) and (min-width: 721px) {
+  .to-info .bio { max-height: none; opacity: 1; margin-top: var(--space-3); }
+  .to-card::after { background: linear-gradient(180deg, transparent 12%, rgba(2,48,71,.6) 45%, rgba(2,48,71,.92)); }
+}
 
 /* ===== STATS COUNTER ===== */
 .stats { background: var(--color-dark); color: var(--color-white); }
@@ -536,9 +543,9 @@ a { color: inherit; }
   padding-top: var(--space-5); margin-top: var(--space-5);
   border-top: 1px solid rgba(255,255,255,.1);
   font-size: var(--text-xs); line-height: var(--leading-relaxed);
-  color: rgba(255,255,255,.42); text-align: center;
+  color: rgba(255,255,255,.62); text-align: center;
 }
-.foot-concept a { color: rgba(255,255,255,.62); text-decoration: underline; text-underline-offset: 2px; }
+.foot-concept a { color: rgba(255,255,255,.8); text-decoration: underline; text-underline-offset: 2px; }
 .foot-concept a:hover { color: var(--color-white); }
 
 /* ===== RESPONSIVE =====
